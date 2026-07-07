@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>المحاضرة الرابعة — بناء أول Flow حقيقي | Sunshine T Academy</title>
+<title>المحاضرة الرابعة — Power Automate Desktop | Sunshine T Academy</title>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 <style>
@@ -66,7 +66,6 @@ body{font-family:'Cairo',sans-serif;background:var(--cream);color:var(--text);li
 .box-warn{background:#fef3e7;border-color:var(--warning)}.box-warn h5{color:var(--warning)}
 .box-danger{background:#fdecea;border-color:var(--danger)}.box-danger h5{color:var(--danger)}
 .box-info{background:#e3f2fd;border-color:var(--info)}.box-info h5{color:var(--info)}
-.box-loop{background:#ffe6e6;border-color:var(--danger)}.box-loop h5{color:var(--danger)}
 
 .term{background:#fff;border:1px solid var(--border);border-radius:11px;padding:20px 24px;margin:14px 0;display:flex;gap:18px;align-items:flex-start;transition:.3s}
 .term:hover{border-color:var(--gold);box-shadow:0 5px 16px rgba(201,169,97,.1)}
@@ -123,12 +122,10 @@ body{font-family:'Cairo',sans-serif;background:var(--cream);color:var(--text);li
 .drill ol{list-style:decimal;padding-right:22px;position:relative;z-index:2}
 .drill li{padding:5px 0;font-size:15px;line-height:1.8}
 
-.checkpoint{background:linear-gradient(135deg,#e8f5e9,#c8e6c9);border:3px solid var(--success);border-radius:14px;padding:24px;margin:24px 0;position:relative}
-.checkpoint::before{content:'✅ Checkpoint';position:absolute;top:-14px;right:20px;background:var(--success);color:#fff;padding:6px 16px;border-radius:20px;font-weight:900;font-size:13px}
-.checkpoint h5{font-size:16px;color:var(--success);margin-bottom:10px;font-weight:900}
-.checkpoint ul{list-style:none;padding-right:20px}
-.checkpoint li{padding:6px 0;font-size:14px;line-height:1.7}
-.checkpoint li::before{content:'✓ ';color:var(--success);font-weight:900}
+.project-card{background:linear-gradient(135deg,#fff,#fdfaf3);border:2px solid var(--gold);border-radius:14px;padding:28px;margin:28px 0;position:relative;overflow:hidden}
+.project-card::before{content:'';position:absolute;top:0;right:0;width:6px;height:100%;background:var(--gold)}
+.project-card h4{font-size:22px;color:var(--dark);margin-bottom:14px;font-weight:900;display:flex;align-items:center;gap:10px}
+.project-card .project-num{background:var(--gold);color:#fff;width:40px;height:40px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:18px}
 
 .glossary{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:14px;margin:22px 0}
 .g-item{background:#fff;border:1px solid var(--border);border-radius:10px;padding:16px 18px;transition:.3s}
@@ -172,33 +169,32 @@ body{font-family:'Cairo',sans-serif;background:var(--cream);color:var(--text);li
 <div class="cover-inner">
   <div class="cover-meta">
     <span>Sunshine T Academy</span><span class="dot"></span>
-    <span>AI Automation for Professionals</span><span class="dot"></span>
+    <span>AI for Professionals</span><span class="dot"></span>
     <span>المحاضرة ٤ من ٦</span>
   </div>
-  <span class="cover-badge">من النظرية إلى التطبيق — أول Flow حقيقي</span>
-  <h1>بناء أول Flow حقيقي<br><span class="hl">من الإيميل للـ Excel</span></h1>
-  <p class="cover-sub">من "إيميل يوصل" إلى "Excel يتحدّث أوتوماتيك" — المحاضرة دي هتحوّل أول Flow ترسمه على الورقة لـ Flow شغال فعلاً في شغلك.</p>
+  <span class="cover-badge">Booking.com + Populate Text + Excel + Recorder</span>
+  <h1>Power Automate Desktop<br><span class="hl">من الصفر للاحتراف</span></h1>
+  <p class="cover-sub">PAD بيشوف شاشتك ويضغط الأزرار ويفتح البرامج زيّك بالظبط — حتى لو الموقع مش معاه API. النهاردة هنتعلم إزاي نبني روبوت يشتغل بدلنا في Booking.com وExcel.</p>
 
   <div class="info-grid">
     <div class="mini-card"><div class="lbl">المدة</div><div class="val">⏱ ساعتان</div></div>
-    <div class="mini-card"><div class="lbl">المستوى</div><div class="val">مبتدئ</div></div>
-    <div class="mini-card"><div class="lbl">الأدوات</div><div class="val">Power Automate · Excel · OneDrive</div></div>
+    <div class="mini-card"><div class="lbl">المستوى</div><div class="val">مبتدئ → متوسط</div></div>
+    <div class="mini-card"><div class="lbl">الأدوات</div><div class="val">PAD · Booking.com · Excel · Chrome</div></div>
     <div class="mini-card"><div class="lbl">المدرب</div><div class="val">م. أحمد</div></div>
   </div>
 
   <div class="toc-box">
     <div class="toc-title">جدول المحتويات — ١٠ محاور</div>
     <ul class="toc-grid">
-      <li><span class="toc-n">٠١</span> الغلاف</li>
-      <li><span class="toc-n">٠٢</span> ليه الموضوع ده مهم؟</li>
-      <li><span class="toc-n">٠٣</span> الإعدادات: Excel + OneDrive</li>
-      <li><span class="toc-n">٤</span> Expressions + Infinite Loops</li>
-      <li><span class="toc-n">٠٥</span> Demo: بناء الـ Flow</li>
-      <li><span class="toc-n">٠٦</span> تمرين عملي</li>
-      <li><span class="toc-n">٠</span> اختبار + Run History</li>
-      <li><span class="toc-n">٠٨</span> الأخطاء الشائعة</li>
-      <li><span class="toc-n">٠٩</span> قاموس المصطلحات</li>
-      <li><span class="toc-n">١٠</span> التدريب الختامي والواجب</li>
+      <li><span class="toc-n">٠</span> الغلاف</li>
+      <li><span class="toc-n">٠٢</span> ليه PAD؟</li>
+      <li><span class="toc-n">٠</span> واجهة البرنامج</li>
+      <li><span class="toc-n">٠٤</span> المتغيرات + الشروط + اللوب</li>
+      <li><span class="toc-n">٠٥</span> مثال 1: Booking.com + Populate Text</li>
+      <li><span class="toc-n">٠٦</span> مثال 2: Login + Download + Extract</li>
+      <li><span class="toc-n">٠٧</span> مثال 3: نفس المثال 1 بالـ Recorder</li>
+      <li><span class="toc-n">٠٨</span> قاموس المصطلحات</li>
+      <li><span class="toc-n">٠٩</span> الواجب + إغلاق</li>
     </ul>
   </div>
 </div>
@@ -208,491 +204,529 @@ body{font-family:'Cairo',sans-serif;background:var(--cream);color:var(--text);li
 
 <!-- ===== SECTION 02 ===== -->
 <section class="sec" id="s02">
-<div class="sec-head"><div class="sec-num">٠٢</div><div><h2>ليه الموضوع ده مهم لموظف الكهرباء والمياه؟</h2><div class="sec-sub">تأسيس الدافع قبل الشرح التقني</div></div></div>
+<div class="sec-head"><div class="sec-num">٢</div><div><h2>ليه Power Automate Desktop؟</h2><div class="sec-sub">كسر الجمود — 5 دقايق</div></div></div>
 
 <p class="intro">
-  في المحاضرة الثالثة رسمنا Flows على الورقة. النهاردة هنحوّل الرسم ده لـ Flow حقيقي شغال. <strong>مش مجرد تجربة — Flow هتستخدمه في شغلك كل يوم.</strong>
+  في المحاضرة الثالثة اتعلمنا Cloud Flow بيشتغل على الإنترنت. النهاردة هنتعلم حاجة أقوى: <strong>PAD بيشوف شاشتك ويضغط الأزرار ويفتح البرامج زيّك بالظبط</strong> — حتى لو الموقع مش معاه API.
 </p>
 
 <div class="golden">
-  <p>أول Flow حقيقي بتبنيه = بداية توفير 30 دقيقة يومياً على الأقل. في الشهر = 11 ساعة. في السنة = 132 ساعة = 16 يوم عمل كامل!</p>
+  <p>أي مهمة بتعملها بإيدك أكتر من مرتين في الأسبوع بنفس الخطوات — PAD ممكن يعملها بدلك. وده اللي هنتعلمه النهاردة.</p>
 </div>
 
-<div class="cards">
-  <div class="card">
-    <div class="card-icon">📧</div>
-    <h4>شكاوى العملاء</h4>
-    <p>كل شكوى توصل → بتتحفظ في Excel تلقائياً. مش لازم تنقل البيانات يدوياً.</p>
+<div class="cmp">
+  <div class="cmp-side no">
+    <span class="cmp-badge">قبل PAD — 20-40 دقيقة هدر يومياً </span>
+    <h4>الطريقة اليدوية</h4>
+    <ul>
+      <li>فتح Chrome يدوياً</li>
+      <li>الدخول على Booking.com وتسجيل Login</li>
+      <li>البحث عن فندق في القاهرة</li>
+      <li>نسخ الأسعار يدوياً</li>
+      <li>فتح Excel ولصق البيانات</li>
+      <li>حفظ الملف وإغلاقه</li>
+    </ul>
   </div>
-  <div class="card">
-    <div class="card-icon">📊</div>
-    <h4>تقارير الصيانة</h4>
-    <p>تقارير فرق الصيانة → بتتجمع في ملف واحد أوتوماتيك. مش لازم تفتح كل إيميل.</p>
-  </div>
-  <div class="card">
-    <div class="card-icon">📋</div>
-    <h4>طلبات العملاء</h4>
-    <p>طلبات جديدة → بتتسجل في Excel فوراً. مش لازم تنتظر لحد ما تفتح اللابتوب.</p>
-  </div>
-  <div class="card">
-    <div class="card-icon"></div>
-    <h4>فواتير متأخرة</h4>
-    <p>إيميلات التذكير → تُرسل أوتوماتيك. مش لازم تبعت كل إيميل يدوياً.</p>
+  <div class="cmp-side ok">
+    <span class="cmp-badge">بعد PAD — صفر دقيقة ✅</span>
+    <h4>الأتمتة الكاملة</h4>
+    <ul>
+      <li>PAD يفتح Chrome ويروح لـ Booking</li>
+      <li>يسجّل الدخول بنفسه</li>
+      <li>يكتب "القاهرة" في خانة البحث</li>
+      <li>يضغط زرار البحث</li>
+      <li>يستخرج أسماء الفنادق والأسعار</li>
+      <li>يفتح Excel ويكتب البيانات</li>
+      <li>يحفظ الملف في C:\AutoFiles\Hotels.xlsx</li>
+      <li>يغلق Chrome وExcel</li>
+    </ul>
   </div>
 </div>
 
 <div class="box box-tip">
-  <h5><i class="fas fa-lightbulb"></i> اسأل نفسك</h5>
-  <p>"كام مرة في اليوم بفتح إيميل وأنقل بيانات منه لـ Excel؟" لو أكتر من 5 مرات — المحاضرة دي هتوفر عليك ساعة يومياً.</p>
+  <h5><i class="fas fa-lightbulb"></i> السؤال الذهبي</h5>
+  <p>فكّر في مهمة واحدة بتعملها يومياً بنفس الخطوات — PAD ممكن يعملها بدلك في ثواني.</p>
 </div>
 </section>
 
 <!-- ===== SECTION 03 ===== -->
 <section class="sec" id="s03">
-<div class="sec-head"><div class="sec-num">٠٣</div><div><h2>الإعدادات: Excel Table + OneDrive + Outlook</h2><div class="sec-sub">الأساس قبل أي بناء — ١٥ دقيقة</div></div></div>
+<div class="sec-head"><div class="sec-num">٠٣</div><div><h2>واجهة البرنامج</h2><div class="sec-sub">تعريفات — 10 دقايق</div></div></div>
 
-<p class="intro">
-  أول قاعدة: <strong>الـ Flow مش هيشتغل لو الملفات مش في المكان الصح</strong>. Excel لازم يكون Table على OneDrive، مش مجرد خلايا على Desktop.
-</p>
-
-<div class="golden">
-  <p>٩٠٪ من مشاكل الـ Flows مش من Power Automate نفسه — من إن Excel مش Table، أو الملف مش على OneDrive، أو الـ Folder مش موجود.</p>
-</div>
-
-<h3 style="font-size:20px;margin:24px 0 14px;color:var(--dark)">الخطوة 1: تجهيز Excel</h3>
-<ol class="steps">
-  <li>افتح OneDrive → اعمل Folder جديد: <code>Automation_Test</code></li>
-  <li>جواه، اعمل Excel جديد: <code>Complaints_Log.xlsx</code></li>
-  <li>في الصف الأول (Header)، اكتب الأعمدة: <strong>التاريخ | من | الموضوع | محتوى الإيميل | الحالة</strong></li>
-  <li>احفظ الملف</li>
-</ol>
-
-<h3 style="font-size:20px;margin:28px 0 14px;color:var(--dark)">الخطوة 2: تحويل Excel لـ Table (مهم جداً!)</h3>
-<ol class="steps">
-  <li>افتح الملف في <strong>Excel Online</strong> (مش Desktop)</li>
-  <li>حدد الصف الأول (Headers)</li>
-  <li>Insert → Table → <strong>My table has headers ✓</strong></li>
-  <li>في Table Design → غيّر الاسم لـ: <code>ComplaintsTable</code></li>
-  <li>احفظ</li>
-</ol>
-
-<div class="box box-warn">
-  <h5><i class="fas fa-exclamation-triangle"></i> تحذير مهم</h5>
-  <p>لو Excel مش Table، الـ Flow مش هيلاقي مكان يضيف فيه Row جديد. <strong>تحويل Excel لـ Table هو أهم خطوة في الإعداد.</strong></p>
-</div>
-
-<h3 style="font-size:20px;margin:28px 0 14px;color:var(--dark)">الخطوة 3: تجهيز Folder للمرفقات</h3>
-<ol class="steps">
-  <li>في OneDrive → Automation_Test</li>
-  <li>اعمل Folder جديد: <code>Attachments</code></li>
-  <li>خلاص، جاهز</li>
-</ol>
-
-<div class="ex">
-  <div class="ex-head"><span class="ex-tag">مثال ١</span><h4>الشكل النهائي في OneDrive</h4></div>
-  <div class="ex-scene"><strong>النتيجة:</strong> بعد التجهيز، OneDrive هيكون شكله كده:</div>
-  <div class="sandbox"><span class="tag">📁</span> <span class="c">Automation_Test/</span>
-<span class="tag">├── </span> <span class="c">Complaints_Log.xlsx (فيه Table)</span>
-<span class="tag">└── 📁</span> <span class="c">Attachments/ (فاضي)</span><button class="sandbox-copy" onclick="navigator.clipboard.writeText('📁 Automation_Test/\n├── 📄 Complaints_Log.xlsx (فيه Table)\n└── 📁 Attachments/ (فاضي)')">نسخ</button></div>
-  <div class="ex-result">✅ <strong>النتيجة:</strong> بيئة جاهزة 100% لبناء الـ Flow.</div>
-</div>
-
-<div class="checkpoint">
-  <h5>Checkpoint 1: تأكد قبل ما تكمل</h5>
-  <ul>
-    <li>✅ الملف Table (مش Range)</li>
-    <li>✅ الملف على OneDrive (مش Desktop)</li>
-    <li>✅ Folder Attachments موجود</li>
-  </ul>
-</div>
-
-<div class="drill">
-  <div class="drill-head"><h4><i class="fas fa-dumbbell"></i> تدريب ١ — جهّز بيئتك</h4><span class="time-badge"><i class="fas fa-clock"></i> ٥ دقايق</span></div>
-  <ol>
-    <li>افتح OneDrive وانشئ Folder: Automation_Test</li>
-    <li>اعمل Excel جديد: Complaints_Log.xlsx</li>
-    <li>اكتب Headers: التاريخ، من، الموضوع، محتوى الإيميل، الحالة</li>
-    <li>حوّله لـ Table وسمّيه: ComplaintsTable</li>
-    <li>اعمل Folder: Attachments</li>
-  </ol>
-</div>
+<table class="tbl">
+<thead><tr><th>الجزء</th><th>المكان</th><th>الوظيفة</th></tr></thead>
+<tbody>
+<tr><td><strong>Actions Panel</strong></td><td>يسار الشاشة</td><td>كل الأوامر المتاحة في مجموعات (Browser, Files, Email, Excel...)</td></tr>
+<tr><td><strong>Canvas</strong></td><td>المنتصف</td><td>مساحة بناء الـ Flow — بتسحب Actions من الشمال وتحطها هنا</td></tr>
+<tr><td><strong>Variables Pane</strong></td><td>يمين الشاشة</td><td>صناديق تخزين مؤقتة — بتحفظ فيها قيم أثناء التشغيل</td></tr>
+<tr><td><strong>Errors Pane</strong></td><td>الأسفل</td><td>بيظهر الأخطاء وأسبابها بالتفصيل</td></tr>
+<tr><td><strong>Run/Debug</strong></td><td>شريط الأدوات</td><td>▶ Run (كامل) · ▶▶ Step (خطوة بخطوة)</td></tr>
+</tbody>
+</table>
 </section>
 
 <!-- ===== SECTION 04 ===== -->
 <section class="sec" id="s04">
-<div class="sec-head"><div class="sec-num">٠٤</div><div><h2>Expressions + Infinite Loops + Limits</h2><div class="sec-sub">3 مواضيع حرجة لازم تعرفها — ١ دقايق</div></div></div>
+<div class="sec-head"><div class="sec-num">٠٤</div><div><h2>المتغيرات + الشروط + اللوب</h2><div class="sec-sub">النظري الضروري — 15 دقيقة</div></div></div>
 
 <p class="intro">
-  قبل ما نبدأ البناء، لازم تعرف 3 حاجات مهمة جداً: Expressions، Infinite Loops، وLimits.
+  PAD مش مجرد أزرار تضغطها — هو بيفكر. ولو هتفهم إزاي يفكر، لازم تعرف 3 مفاهيم أساسية: <strong>Variable، If/Else، والـ Loop</strong>.
 </p>
 
-<h3 style="font-size:20px;margin:24px 0 14px;color:var(--dark)">1️⃣ Expressions (المعادلات الديناميكية)</h3>
-
-<p class="intro">
-  Expressions هي "معادلات صغيرة" بتستخدمها جوا الـ Flow عشان تحسب قيم ديناميكية.
-</p>
-
-<table class="tbl">
-<thead><tr><th>Expression</th><th>الوظيفة</th><th>مثال من شغلنا</th></tr></thead>
-<tbody>
-<tr><td><code>utcNow()</code></td><td>التاريخ والوقت الحالي</td><td>تسجيل وقت استلام الإيميل</td></tr>
-<tr><td><code>triggerOutputs()?['body/subject']</code></td><td>موضوع الإيميل</td><td>حفظ موضوع الإيميل في Excel</td></tr>
-<tr><td><code>triggerOutputs()?['body/from']</code></td><td>المرسل</td><td>حفظ اسم المرسل</td></tr>
-<tr><td><code>formatDateTime(utcNow(), 'yyyy-MM-dd')</code></td><td>تنسيق التاريخ</td><td>2025-01-15</td></tr>
-<tr><td><code>length(triggerOutputs()?['body/body'])</code></td><td>طول النص</td><td>حساب طول الإيميل</td></tr>
-</tbody>
-</table>
+<h3 style="font-size:20px;margin:24px 0 14px;color:var(--dark)">📦 المفهوم الأول — Variable (المتغير)</h3>
 
 <div class="box box-info">
-  <h5><i class="fas fa-lightbulb"></i> أهم Expression</h5>
-  <p><code>utcNow()</code> — ده بيحط التاريخ والوقت الحالي تلقائياً. هتستخدمه في كل Flow تقريباً.</p>
+  <h5><i class="fas fa-box"></i> تعريف بسيط جداً</h5>
+  <p>Variable هو <strong>صندوق بإيدك تحط فيه أي قيمة وترجعلها في أي وقت</strong>.</p>
 </div>
 
-<h3 style="font-size:20px;margin:28px 0 14px;color:var(--dark)">2️ Infinite Loops (الحلقة اللانهائية — خطر!)</h3>
-
-<div class="box box-loop">
-  <h5><i class="fas fa-infinity"></i> ⚠️ Infinite Loop — الحلقة اللانهائية</h5>
-  <p>
-    <strong>السيناريو الخطر:</strong><br>
-    Flow 1: لما ييجي إيميل → ابعت رد تلقائي<br>
-    Flow 2: لما ييجي رد تلقائي → ابعت رد تلقائي تاني<br>
-    <strong>النتيجة:</strong> الـ Flows بتبعت لبعض للأبد! 💥<br><br>
-    <strong>الحل:</strong><br>
-    1. استخدم Condition: بس لو المرسل مش أنت<br>
-    2. أو: بس لو الموضوع مافيهوش "Auto-Reply"<br>
-    3. أو: استخدم Folder مختلف للإيميلات التلقائية<br><br>
-    <strong>القاعدة:</strong> أي Flow بيبعت إيميل، لازم يكون فيه Condition يمنع الرد على الردود التلقائية.
-  </p>
+<div class="term">
+  <div class="term-n">Text Variable</div>
+  <div class="term-d">
+    <code>%UserName% = "أحمد"</code><br>
+    بيخزّن نص — اسم، كلمة، جملة.
+  </div>
 </div>
 
-<h3 style="font-size:20px;margin:28px 0 14px;color:var(--dark)">3️⃣ Limits (حدود Excel Online)</h3>
+<div class="term">
+  <div class="term-n">Number Variable</div>
+  <div class="term-d">
+    <code>%Price% = 250</code><br>
+    بيخزّن رقم — سعر، عدد، عمر.
+  </div>
+</div>
+
+<div class="term">
+  <div class="term-n">Boolean Variable</div>
+  <div class="term-d">
+    <code>%IsLogged% = True</code><br>
+    بيخزّن صح أو غلط فقط.
+  </div>
+</div>
+
+<div class="sandbox"><span class="tag"># إنشاء متغيرات</span>
+<span class="c">Set Variable </span><span class="kw">%WebsiteURL%</span> <span class="c">= </span><span class="str">"https://www.booking.com"</span>
+<span class="c">Set Variable </span><span class="kw">%SearchCity%</span> <span class="c">= </span><span class="str">"القاهرة"</span>
+<span class="c">Set Variable </span><span class="kw">%SavePath%</span> <span class="c">= </span><span class="str">"C:\AutoFiles"</span>
+<span class="c">Set Variable </span><span class="kw">%FileName%</span> <span class="c">= </span><span class="str">"Hotels_Cairo.xlsx"</span>
+
+<span class="tag"># استخدامها في Action تاني</span>
+<span class="c">Navigate to URL → </span><span class="kw">%WebsiteURL%</span>
+<span class="c">Populate text field → </span><span class="kw">%SearchCity%</span>
+<span class="c">Save Excel → </span><span class="kw">%SavePath%\%FileName%</span><button class="sandbox-copy" onclick="navigator.clipboard.writeText('Set Variable %WebsiteURL% = \"https://www.booking.com\"\nSet Variable %SearchCity% = \"القاهرة\"\nSet Variable %SavePath% = \"C:\\AutoFiles\"\nSet Variable %FileName% = \"Hotels_Cairo.xlsx\"')">نسخ</button></div>
+
+<div class="box box-tip">
+  <h5><i class="fas fa-lightbulb"></i> ليه Variable مهم؟</h5>
+  <p>لو غيّرت قيمة المتغير في مكان واحد — بيتغير في كل الـ Flow. بدل ما تدور وتعدّل في 20 مكان.</p>
+</div>
+
+<h3 style="font-size:20px;margin:28px 0 14px;color:var(--dark)">🔀 المفهوم الثاني — If / Else If / Else (الشرط)</h3>
+
+<div class="box box-info">
+  <h5><i class="fas fa-code-branch"></i> تعريف بسيط</h5>
+  <p>If بتقول للـ Flow — <strong>لو الحالة كذا، اعمل كذا. لو لأ، اعمل حاجة تانية</strong>.</p>
+</div>
+
+<div class="sandbox"><span class="tag">If</span> <span class="kw">%Price%</span> <span class="c">&lt; </span><span class="str">300</span> <span class="tag">Then</span>
+  <span class="c">  </span><span class="kw">Display Message</span> <span class="str">"سعر ممتاز!"</span>
+<span class="tag">Else If</span> <span class="kw">%Price%</span> <span class="c">&lt; </span><span class="str">600</span> <span class="tag">Then</span>
+  <span class="c">  </span><span class="kw">Display Message</span> <span class="str">"سعر معقول"</span>
+<span class="tag">Else</span>
+  <span class="c">  </span><span class="kw">Display Message</span> <span class="str">"غالي — ابحث عن بديل"</span>
+<span class="tag">End If</span><button class="sandbox-copy" onclick="navigator.clipboard.writeText('If %Price% &lt; 300 Then\n  Display Message \"سعر ممتاز!\"\nElse If %Price% &lt; 600 Then\n  Display Message \"سعر معقول\"\nElse\n  Display Message \"غالي — ابحث عن بديل\"\nEnd If')">نسخ</button></div>
 
 <div class="box box-warn">
-  <h5><i class="fas fa-exclamation-triangle"></i> Excel Online Limits</h5>
-  <p>
-    <strong>الحدود:</strong><br>
-    - أقصى عدد صفوف للـ Flow: <strong>5,000 صف</strong><br>
-    - أقصى حجم ملف: <strong>100 MB</strong><br>
-    - أقصى عدد أعمدة: <strong>16,384 عمود</strong><br><br>
-    <strong>💡 لو ملفك أكتر من 5,000 صف:</strong><br>
-    - استخدم SharePoint List بدل Excel<br>
-    - أو اقسم الملف لملفات أصغر<br><br>
-    <strong>5,000 صف كافي جداً لشغل موظف واحد.</strong>
-  </p>
+  <h5><i class="fas fa-exclamation-triangle"></i> ⚠️ خطأ شائع جداً</h5>
+  <p>نسيان <strong>End If</strong> في آخر الشرط — PAD هيديك Error وميشتغلش.</p>
+</div>
+
+<h3 style="font-size:20px;margin:28px 0 14px;color:var(--dark)">🔁 المفهوم الثالث — Loop (الحلقة التكرارية)</h3>
+
+<div class="box box-info">
+  <h5><i class="fas fa-sync-alt"></i> تعريف بسيط</h5>
+  <p>Loop بيخلي الـ Flow <strong>يكرر نفس الخطوة على كل عنصر في قائمة</strong>.</p>
+</div>
+
+<div class="sandbox"><span class="tag">For each</span> <span class="kw">%Hotel%</span> <span class="tag">in</span> <span class="kw">%HotelList%</span>
+  <span class="c">  Get text from </span><span class="kw">%Hotel%</span> <span class="c">→ </span><span class="kw">%HotelName%</span>
+  <span class="c">  Get text from </span><span class="kw">%Hotel%</span> <span class="c">→ </span><span class="kw">%HotelPrice%</span>
+  <span class="c">  Write to Excel: </span><span class="kw">%HotelName%</span> <span class="c">in Column A</span>
+  <span class="c">  Write to Excel: </span><span class="kw">%HotelPrice%</span> <span class="c">in Column B</span>
+<span class="tag">End</span><button class="sandbox-copy" onclick="navigator.clipboard.writeText('For each %Hotel% in %HotelList%\n  Get text from %Hotel% → %HotelName%\n  Get text from %Hotel% → %HotelPrice%\n  Write to Excel: %HotelName% in Column A\n  Write to Excel: %HotelPrice% in Column B\nEnd')">نسخ</button></div>
+
+<div class="box box-tip">
+  <h5><i class="fas fa-lightbulb"></i> ليه Loop مهم؟</h5>
+  <p>بدل ما تستخرج فندق واحد بس — الـ Loop هيخلّي PAD يستخرج بيانات <strong>كل الفنادق</strong> في الصفحة تلقائياً.</p>
 </div>
 </section>
 
 <!-- ===== SECTION 05 ===== -->
 <section class="sec" id="s05">
-<div class="sec-head"><div class="sec-num">٠٥</div><div><h2>Demo: بناء الـ Flow خطوة بخطوة</h2><div class="sec-sub">الجزء الأهم في المحاضرة — ٢٥ دقيقة</div></div></div>
+<div class="sec-head"><div class="sec-num">٠٥</div><div><h2>مثال 1: Booking.com + Populate Text + Excel</h2><div class="sec-sub">Demo حي — 25 دقيقة</div></div></div>
 
 <p class="intro">
-  دلوقتي هنفتح Power Automate ونبني الـ Flow مع بعض. كل خطوة هتشرحها وأنا بكتبها. <strong>تابع معي بدقة.</strong>
+  دلوقتي هنبنّي Flow حقيقي: فتح Booking.com، البحث عن فنادق في القاهرة، استخراج الأسعار، وحفظها في Excel.
 </p>
 
-<div class="ex">
-  <div class="ex-head"><span class="ex-tag">مثال ٢</span><h4>Flow: حفظ شكاوى العملاء في Excel</h4></div>
-  <div class="ex-scene"><strong>الهدف:</strong> كل ما ييجي إيميل فيه "شكوى" → البيانات تتحفظ في Excel والمرفقات في OneDrive.</div>
+<div class="project-card">
+  <h4><div class="project-num">1</div> Flow: Booking.com → Excel</h4>
+  <p style="margin-bottom:16px"><strong>الهدف:</strong> PAD يفتح Booking، يكتب "القاهرة" في خانة البحث، يضغط بحث، يستخرج أسماء وأسعار الفنادق، يكتبها في Excel، يحفظ الملف، ويغلق كل حاجة.</p>
 
-  <h4 style="font-size:16px;margin:16px 0 10px;color:var(--dark);font-weight:900">الخطوة 1: إنشاء Flow جديد</h4>
+  <h4 style="font-size:16px;margin:16px 0 10px;color:var(--dark);font-weight:900">المرحلة 1: فتح Chrome والذهاب لـ Booking</h4>
   <ol class="steps">
-    <li>افتح <code>make.powerautomate.com</code> وسجّل دخول بحساب الشغل</li>
-    <li>اضغط <strong>Create</strong> → <strong>Automated cloud flow</strong></li>
-    <li>سمّي الـ Flow: <code>حفظ شكاوى العملاء في Excel</code></li>
-    <li>في Choose your flow's trigger: ابحث عن <strong>Outlook</strong> → اختار <strong>When a new email arrives (V3)</strong></li>
-    <li>اضغط <strong>Create</strong></li>
-  </ol>
-
-  <h4 style="font-size:16px;margin:20px 0 10px;color:var(--dark);font-weight:900">الخطوة 2: ضبط الـ Trigger</h4>
-  <ol class="steps">
-    <li>في Trigger "When a new email arrives":</li>
-    <li><strong>Folder:</strong> Inbox</li>
-    <li><strong>Include Attachments:</strong> Yes</li>
-    <li><strong>Subject Filter:</strong> اكتب <code>شكوى</code> (اختياري)</li>
-  </ol>
-
-  <div class="checkpoint">
-    <h5>Checkpoint 2: اختبر الـ Trigger</h5>
-    <ul>
-      <li>احفظ الـ Flow (Save)</li>
-      <li>ابعت إيميل تجريبي لنفسك فيه كلمة "شكوى" في الموضوع</li>
-      <li>ارجع لـ Power Automate → Run history</li>
-      <li>شوف لو الـ Flow اشتغل (Succeeded) ولا لأ</li>
-    </ul>
-  </div>
-
-  <h4 style="font-size:16px;margin:20px 0 10px;color:var(--dark);font-weight:900">الخطوة 3: إضافة Condition</h4>
-  <ol class="steps">
-    <li>اضغط <strong>New step</strong> → <strong>Condition</strong></li>
-    <li>في <strong>Choose a value:</strong> اختار <strong>Subject</strong> (من Dynamic content)</li>
-    <li>في الوسط: <strong>contains</strong></li>
-    <li>في اليمين: اكتب <code>شكوى</code></li>
-  </ol>
-
-  <h4 style="font-size:16px;margin:20px 0 10px;color:var(--dark);font-weight:900">الخطوة 4: إضافة Action — Add row to Excel</h4>
-  <ol class="steps">
-    <li>في الـ "If yes" branch: اضغط <strong>Add an action</strong></li>
-    <li>ابحث عن: <strong>Excel Online (Business)</strong></li>
-    <li>اختار: <strong>Add a row into a table</strong></li>
-    <li><strong>Location:</strong> OneDrive</li>
-    <li><strong>Document Library:</strong> OneDrive</li>
-    <li><strong>File:</strong> اختار <code>Complaints_Log.xlsx</code></li>
-    <li><strong>Table:</strong> اختار <code>ComplaintsTable</code></li>
-    <li>في الأعمدة:
+    <li><code>Launch new Chrome</code>
       <ul style="margin-top:8px;padding-right:20px">
-        <li><strong>التاريخ:</strong> <code>utcNow()</code></li>
-        <li><strong>من:</strong> <strong>From</strong> (من Dynamic content)</li>
-        <li><strong>الموضوع:</strong> <strong>Subject</strong></li>
-        <li><strong>محتوى الإيميل:</strong> <strong>Body</strong></li>
-        <li><strong>الحالة:</strong> اكتب <code>جديد</code></li>
+        <li>URL: <code>https://www.booking.com</code></li>
+        <li>Window state: <strong>Maximized</strong></li>
+        <li>Store instance in: <code>%Browser%</code></li>
+      </ul>
+    </li>
+    <li><code>Wait for web page to load</code>
+      <ul style="margin-top:8px;padding-right:20px">
+        <li>Browser instance: <code>%Browser%</code></li>
       </ul>
     </li>
   </ol>
 
-  <div class="checkpoint">
-    <h5>Checkpoint 3: اختبر الـ Action</h5>
-    <ul>
-      <li>احفظ الـ Flow</li>
-      <li>ابعت إيميل تجريبي فيه "شكوى"</li>
-      <li>افتح Excel وشوف لو الصف اتضاف</li>
-      <li>لو الصف اتضاف صح → كمّل</li>
-      <li>لو لأ → راجع الـ Dynamic content</li>
-    </ul>
+  <h4 style="font-size:16px;margin:20px 0 10px;color:var(--dark);font-weight:900">المرحلة 2: استخدام Populate Text Field للبحث</h4>
+  
+  <div class="cmp">
+    <div class="cmp-side no">
+      <span class="cmp-badge">Send Keys ❌</span>
+      <h4>الطريقة القديمة</h4>
+      <ul>
+        <li>بيبعث ضغطات كيبورد</li>
+        <li>ممكن يغلط لو الموقع بطيء</li>
+        <li>مش دقيق في الخانات المعقدة</li>
+      </ul>
+    </div>
+    <div class="cmp-side ok">
+      <span class="cmp-badge">Populate Text Field ✅</span>
+      <h4>الطريقة الاحترافية</h4>
+      <ul>
+        <li>بيكتب مباشرة في الخانة</li>
+        <li>أدق وأكثر موثوقية</li>
+        <li>بيشتغل حتى لو الموقع بطيء</li>
+        <li>لازم تحدد الـ UI Element أولاً</li>
+      </ul>
+    </div>
   </div>
 
-  <h4 style="font-size:16px;margin:20px 0 10px;color:var(--dark);font-weight:900">الخطوة 5: إضافة Action — حفظ المرفقات</h4>
   <ol class="steps">
-    <li>اضغط <strong>Add an action</strong> (تحت الـ Action السابق)</li>
-    <li>ابحث عن: <strong>OneDrive for Business</strong></li>
-    <li>اختار: <strong>Create file</strong></li>
-    <li><strong>Folder Path:</strong> <code>/Automation_Test/Attachments</code></li>
-    <li><strong>File Name:</strong> <code>Subject + "_" + utcNow() + ".pdf"</code></li>
-    <li><strong>File Content:</strong> <strong>Attachments Content</strong> (من Dynamic content)</li>
+    <li><code>Populate text field on web page</code>
+      <ul style="margin-top:8px;padding-right:20px">
+        <li>UI Element: <strong>[حدد خانة البحث في Booking]</strong></li>
+        <li style="padding-right:40px">(حوّم على الخانة + <strong>Ctrl+Click</strong>)</li>
+        <li>Text: <code>"القاهرة"</code></li>
+        <li>Emulate typing: <strong>False</strong> (أسرع)</li>
+      </ul>
+    </li>
   </ol>
 
-  <h4 style="font-size:16px;margin:20px 0 10px;color:var(--dark);font-weight:900">الخطوة 6: حفظ وتشغيل الـ Flow</h4>
+  <div class="box box-tip">
+    <h5><i class="fas fa-lightbulb"></i> ️ مهم جداً</h5>
+    <p><strong>Ctrl+Click</strong> مش Click عادي — عشان PAD <strong>يحفظ العنصر</strong> مش يفتحه.</p>
+  </div>
+
+  <h4 style="font-size:16px;margin:20px 0 10px;color:var(--dark);font-weight:900">المرحلة 3: الضغط على زرار البحث</h4>
   <ol class="steps">
-    <li>اضغط <strong>Save</strong> (أعلى اليمين)</li>
-    <li>شغّل الـ Flow: <strong>On/Off switch → On</strong></li>
-    <li>خلاص، الـ Flow شغال! 🎉</li>
+    <li><code>Click link on web page</code>
+      <ul style="margin-top:8px;padding-right:20px">
+        <li>UI Element: <strong>[حدد زرار البحث 🔍]</strong></li>
+        <li style="padding-right:40px">(حوّم + Ctrl+Click)</li>
+        <li>Click type: <strong>Left click</strong></li>
+      </ul>
+    </li>
+    <li><code>Wait for web page to load</code>
+      <ul style="margin-top:8px;padding-right:20px">
+        <li>Browser instance: <code>%Browser%</code></li>
+      </ul>
+    </li>
   </ol>
 
-  <div class="ex-result">✅ <strong>النتيجة:</strong> Flow كامل شغال. كل ما ييجي إيميل فيه "شكوى" → البيانات تتحفظ في Excel والمرفقات في OneDrive أوتوماتيك.</div>
+  <h4 style="font-size:16px;margin:20px 0 10px;color:var(--dark);font-weight:900">المرحلة 4: استخراج بيانات الفنادق (Loop)</h4>
+  <ol class="steps">
+    <li><code>Get web page elements</code>
+      <ul style="margin-top:8px;padding-right:20px">
+        <li>Browser instance: <code>%Browser%</code></li>
+        <li>UI Element: <strong>[حدد عنصر الفندق الأول]</strong></li>
+        <li>Store elements in: <code>%HotelList%</code></li>
+      </ul>
+    </li>
+    <li><code>For each %Hotel% in %HotelList%</code>
+      <ul style="margin-top:8px;padding-right:20px">
+        <li><strong>a.</strong> <code>Get text from web page element</code>
+          <ul style="margin-top:8px;padding-right:20px">
+            <li>UI Element: <code>%Hotel%</code> (اسم الفندق)</li>
+            <li>Store in: <code>%HotelName%</code></li>
+          </ul>
+        </li>
+        <li><strong>b.</strong> <code>Get text from web page element</code>
+          <ul style="margin-top:8px;padding-right:20px">
+            <li>UI Element: <code>%Hotel%</code> (السعر)</li>
+            <li>Store in: <code>%HotelPrice%</code></li>
+          </ul>
+        </li>
+        <li><strong>c.</strong> <code>Write to Excel worksheet</code>
+          <ul style="margin-top:8px;padding-right:20px">
+            <li>Excel instance: <code>%ExcelInstance%</code></li>
+            <li>Value: <code>%HotelName%</code></li>
+            <li>Column: A, Row: <code>%CurrentRow%</code></li>
+          </ul>
+        </li>
+        <li><strong>d.</strong> <code>Write to Excel worksheet</code>
+          <ul style="margin-top:8px;padding-right:20px">
+            <li>Value: <code>%HotelPrice%</code></li>
+            <li>Column: B, Row: <code>%CurrentRow%</code></li>
+          </ul>
+        </li>
+        <li><strong>e.</strong> <code>Set Variable %CurrentRow% = %CurrentRow% + 1</code></li>
+      </ul>
+    </li>
+  </ol>
+
+  <h4 style="font-size:16px;margin:20px 0 10px;color:var(--dark);font-weight:900">المرحلة 5: حفظ Excel بمسار محدد</h4>
+  <ol class="steps">
+    <li><code>Set Variable %SavePath% = "C:\AutoFiles"</code></li>
+    <li><code>Set Variable %FileName% = "Hotels_Cairo.xlsx"</code></li>
+    <li><code>Save Excel</code>
+      <ul style="margin-top:8px;padding-right:20px">
+        <li>Excel instance: <code>%ExcelInstance%</code></li>
+        <li>Save mode: <strong>Save document as</strong></li>
+        <li>Document path: <code>%SavePath%\%FileName%</code></li>
+        <li>Document format: <strong>Excel workbook (.xlsx)</strong></li>
+      </ul>
+    </li>
+    <li><code>Close Excel</code>
+      <ul style="margin-top:8px;padding-right:20px">
+        <li>Before closing: <strong>Do not save</strong></li>
+      </ul>
+    </li>
+    <li><code>Close web browser</code>
+      <ul style="margin-top:8px;padding-right:20px">
+        <li>Browser instance: <code>%Browser%</code></li>
+      </ul>
+    </li>
+  </ol>
+
+  <div class="ex-result">✅ <strong>النتيجة:</strong> PAD هيفتح Booking، يكتب "القاهرة" في خانة البحث، يضغط بحث، يستخرج أسماء وأسعار الفنادق، يكتبها في Excel، يحفظ الملف في C:\AutoFiles\Hotels_Cairo.xlsx، ويغلق كل حاجة — كل ده بدون أي تدخل منك!</div>
 </div>
 
-<div class="box box-tip">
-  <h5><i class="fas fa-lightbulb"></i> نصيحة عملية</h5>
-  <p>لو الـ Flow مش بيشتغل، تأكد من: 1) الـ Flow On (مش Off)، 2) الحساب صح (حساب الشغل مش الشخصي)، 3) الـ Connector متصل (Connections → Check).</p>
+<div class="box box-warn">
+  <h5><i class="fas fa-exclamation-triangle"></i> ⚠️ لو وقف عند Login</h5>
+  <p>بعض المواقع عندها CAPTCHA أو 2-Factor Auth. الحل: أضف <code>Wait 30 seconds</code> بعد خطوة الضغط على Sign in — وخلّي النافذة مفتوحة لتدخل الكود بإيدك. الـ Flow هيكمّل بعدها.</p>
 </div>
 </section>
 
 <!-- ===== SECTION 06 ===== -->
 <section class="sec" id="s06">
-<div class="sec-head"><div class="sec-num">٠٦</div><div><h2>تمرين عملي: Flow مشابه</h2><div class="sec-sub">التطبيق الفعلي — ١٥ دقيقة</div></div></div>
+<div class="sec-head"><div class="sec-num">٦</div><div><h2>مثال 2: Login + Download + Extract + Send</h2><div class="sec-sub">سيناريو حقيقي — 25 دقيقة</div></div></div>
 
 <p class="intro">
-  دلوقتي دورك. هتبنّي Flow مشابه بس لسيناريو تاني. <strong>استخدم نفس الخطوات اللي عملناها في الـ Demo.</strong>
+  دلوقتي هنبنّي Flow تاني: تسجيل دخول لموقع، تحميل ملفات، فتحها، استخراج معلومات، وحفظها أو إرسالها.
 </p>
 
-<div class="ex">
-  <div class="ex-head"><span class="ex-tag">مثال ٣</span><h4>السيناريو: حفظ إيميلات المدير في Excel</h4></div>
-  <div class="ex-scene"><strong>المطلوب:</strong> ابنِ Flow يأخذ إيميلات من المدير (من: manager@company.com) ويحفظها في Excel اسمه Manager_Emails.xlsx في OneDrive.</div>
+<div class="project-card">
+  <h4><div class="project-num">2</div> سيناريو: موظف شركة عقارية</h4>
+  <p style="margin-bottom:16px"><strong>المهمة اليومية:</strong> الدخول لموقع الشركة → تحميل التقارير → استخراج أرقام المبيعات → حفظها في Excel → إرسالها للمدير</p>
 
-  <h4 style="font-size:16px;margin:16px 0 10px;color:var(--dark);font-weight:900">التعديلات المطلوبة:</h4>
-  <table class="tbl">
-    <thead><tr><th>العنصر</th><th>في الـ Demo</th><th>في التمرين</th></tr></thead>
-    <tbody>
-      <tr><td><strong>Trigger</strong></td><td>Subject contains "شكوى"</td><td>From = manager@company.com</td></tr>
-      <tr><td><strong>Excel</strong></td><td>Complaints_Log.xlsx</td><td>Manager_Emails.xlsx</td></tr>
-      <tr><td><strong>الأعمدة</strong></td><td>التاريخ، من، الموضوع، محتوى الإيميل، الحالة</td><td>التاريخ، من، الموضوع، Body</td></tr>
-      <tr><td><strong>المرفقات</strong></td><td>تحفظ في Attachments</td><td>مش مطلوب (اختياري)</td></tr>
-    </tbody>
-  </table>
+  <h4 style="font-size:16px;margin:16px 0 10px;color:var(--dark);font-weight:900">المرحلة 1: تسجيل الدخول</h4>
+  <ol class="steps">
+    <li><code>Launch new Chrome</code>
+      <ul style="margin-top:8px;padding-right:20px">
+        <li>URL: <code>https://company-portal.example.com</code></li>
+        <li>Store in: <code>%Browser%</code></li>
+      </ul>
+    </li>
+    <li><code>Wait for web page to load</code></li>
+    <li><code>Populate text field</code>
+      <ul style="margin-top:8px;padding-right:20px">
+        <li>UI Element: [خانة Username]</li>
+        <li>Text: <code>%MyUsername%</code></li>
+      </ul>
+    </li>
+    <li><code>Populate text field</code>
+      <ul style="margin-top:8px;padding-right:20px">
+        <li>UI Element: [خانة Password]</li>
+        <li>Text: <code>%MyPassword%</code></li>
+      </ul>
+    </li>
+    <li><code>Click link</code>
+      <ul style="margin-top:8px;padding-right:20px">
+        <li>UI Element: [زرار Login]</li>
+      </ul>
+    </li>
+  </ol>
 
-  <div class="ex-result">✅ <strong>النتيجة المتوقعة:</strong> Flow شغال بيحفظ إيميلات المدير في Excel أوتوماتيك.</div>
+  <h4 style="font-size:16px;margin:20px 0 10px;color:var(--dark);font-weight:900">المرحلة 2: تحميل الملفات</h4>
+  <ol class="steps">
+    <li><code>Click link</code> → UI Element: [زرار Reports/التقارير]</li>
+    <li><code>Wait for web page to load</code></li>
+    <li><code>For each %ReportLink% in %ReportList%</code>
+      <ul style="margin-top:8px;padding-right:20px">
+        <li><code>Download file from web page</code>
+          <ul style="margin-top:8px;padding-right:20px">
+            <li>UI Element: <code>%ReportLink%</code></li>
+            <li>Destination folder: <code>C:\Reports\</code></li>
+          </ul>
+        </li>
+        <li><code>Wait 2 seconds</code></li>
+      </ul>
+    </li>
+  </ol>
+
+  <h4 style="font-size:16px;margin:20px 0 10px;color:var(--dark);font-weight:900">المرحلة 3: فتح الملفات واستخراج البيانات</h4>
+  <ol class="steps">
+    <li><code>Launch Excel</code>
+      <ul style="margin-top:8px;padding-right:20px">
+        <li>Open document: <code>C:\Reports\Daily_Report.xlsx</code></li>
+        <li>Store in: <code>%ExcelInstance%</code></li>
+      </ul>
+    </li>
+    <li><code>Read from Excel worksheet</code>
+      <ul style="margin-top:8px;padding-right:20px">
+        <li>Read all cells</li>
+        <li>Store in: <code>%AllData%</code></li>
+      </ul>
+    </li>
+    <li><code>For each %Row% in %AllData%</code>
+      <ul style="margin-top:8px;padding-right:20px">
+        <li><code>If %Row[Column_A]% = "Total Sales" Then</code></li>
+        <li style="padding-right:40px"><code>Set Variable %TotalSales% = %Row[Column_B]%</code></li>
+        <li><code>End If</code></li>
+      </ul>
+    </li>
+    <li><code>Close Excel</code> → Do not save</li>
+  </ol>
+
+  <h4 style="font-size:16px;margin:20px 0 10px;color:var(--dark);font-weight:900">المرحلة 4: حفظ البيانات + إرسال إيميل</h4>
+  <ol class="steps">
+    <li><code>Launch Excel</code> → blank document → <code>%NewExcel%</code></li>
+    <li><code>Write to Excel worksheet</code>
+      <ul style="margin-top:8px;padding-right:20px">
+        <li>Column A, Row 1: <code>"Total Sales Today"</code></li>
+        <li>Column B, Row 1: <code>%TotalSales%</code></li>
+      </ul>
+    </li>
+    <li><code>Save Excel</code> → <code>C:\AutoFiles\Sales_Summary.xlsx</code></li>
+    <li><code>Close Excel</code></li>
+    <li><code>Send email through Outlook</code>
+      <ul style="margin-top:8px;padding-right:20px">
+        <li>To: <code>manager@company.com</code></li>
+        <li>Subject: <code>"تقرير المبيعات اليومي"</code></li>
+        <li>Body: <code>"إجمالي المبيعات اليوم: %TotalSales%"</code></li>
+        <li>Attachments: <code>C:\AutoFiles\Sales_Summary.xlsx</code></li>
+      </ul>
+    </li>
+    <li><code>Close web browser</code> → <code>%Browser%</code></li>
+  </ol>
+
+  <div class="ex-result">✅ <strong>النتيجة:</strong> PAD هيسجّل دخول، يحمّل التقارير، يستخرج إجمالي المبيعات، يحفظها في Excel، ويبعتها للمدير على Outlook — كل ده أوتوماتيك!</div>
 </div>
 
-<div class="drill">
-  <div class="drill-head"><h4><i class="fas fa-dumbbell"></i> تدريب ٢ — ابنِ الـ Flow بنفسك</h4><span class="time-badge"><i class="fas fa-clock"></i> ١٠ دقايق</span></div>
-  <ol>
-    <li>شارك الشاشة مع المدرب</li>
-    <li>استخدم نفس خطوات الـ Demo</li>
-    <li>غيّر الـ Trigger: From = manager@company.com</li>
-    <li>اعمل Excel جديد: Manager_Emails.xlsx (Table بأعمدة: التاريخ، من، الموضوع، Body)</li>
-    <li>ابني الـ Flow واحفظه</li>
-  </ol>
+<div class="box box-tip">
+  <h5><i class="fas fa-lightbulb"></i> نصيحة عملية</h5>
+  <p>احفظ Username و Password في Variables في أول الـ Flow — لو احتجت تغيرها، تغيرها في مكان واحد بس.</p>
 </div>
 </section>
 
 <!-- ===== SECTION 07 ===== -->
 <section class="sec" id="s07">
-<div class="sec-head"><div class="sec-num">٧</div><div><h2>اختبار حقيقي + Run History</h2><div class="sec-sub">التأكد إن الـ Flow شغال — ١٠ دقايق</div></div></div>
+<div class="sec-head"><div class="sec-num">٧</div><div><h2>مثال 3: نفس المثال 1 بالـ Recorder</h2><div class="sec-sub">تطبيق عملي — 15 دقيقة</div></div></div>
 
 <p class="intro">
-  دلوقتي هنختبر الـ Flow. هنبعت إيميل تجريبي ونشوف هل الـ Flow هيشتغل ولا لأ.
+  دلوقتي هنطبق نفس المثال 1 (Booking.com) لكن بالـ Recorder — هتشوف إزاي PAD بيسجّل حركاتك ويحوّلها لـ Actions.
 </p>
 
-<div class="ex">
-  <div class="ex-head"><span class="ex-tag">مثال ٤</span><h4>اختبار الـ Flow</h4></div>
-  <div class="ex-scene"><strong>السيناريو:</strong> نبعت إيميل تجريبي ونشوف الـ Flow يشتغل.</div>
+<div class="project-card">
+  <h4><div class="project-num">3</div> Flow: Booking.com بالـ Recorder</h4>
+  <p style="margin-bottom:16px"><strong>الهدف:</strong> نفس نتيجة المثال 1، لكن باستخدام الـ Recorder لتسجيل الحركات تلقائياً</p>
 
-  <h4 style="font-size:16px;margin:16px 0 10px;color:var(--dark);font-weight:900">خطوات الاختبار:</h4>
   <ol class="steps">
-    <li>افتح Outlook وابعث إيميل لنفسك فيه كلمة "شكوى" في الموضوع</li>
-    <li>ارجع لـ Power Automate</li>
-    <li>اضغط على الـ Flow → <strong>28-day run history</strong></li>
-    <li>شوف آخر Run: نجح (Succeeded) ولا فشل (Failed)؟</li>
-    <li>لو نجح: افتح Excel وشوف الصف الجديد</li>
-    <li>لو فشل: اضغط على الـ Run وشوف إيه الخطأ</li>
+    <li>New Flow → اسم: <code>"Booking Recorder Demo"</code></li>
+    <li>اضغط <strong>Recorder</strong> في شريط الأدوات</li>
+    <li>اضغط <strong>Record</strong></li>
+    <li>افتح Chrome يدوياً
+      <ul style="margin-top:8px;padding-right:20px">
+        <li>روح لـ <code>https://www.booking.com</code></li>
+      </ul>
+    </li>
+    <li>اضغط على خانة البحث
+      <ul style="margin-top:8px;padding-right:20px">
+        <li>اكتب <code>"القاهرة"</code></li>
+      </ul>
+    </li>
+    <li>اضغط زرار البحث 🔍</li>
+    <li>استنى الصفحة تتحمّل</li>
+    <li>اضغط <strong>Stop</strong></li>
+    <li>شوف الـ Actions اللي اتسجّلت تلقائياً</li>
+    <li>عدّل الـ Actions:
+      <ul style="margin-top:8px;padding-right:20px">
+        <li>غيّر <code>Send Keys</code> لـ <code>Populate Text Field</code></li>
+        <li>أضف <code>Wait for page to load</code></li>
+        <li>أضف <code>Get text + Write to Excel</code></li>
+      </ul>
+    </li>
+    <li>Ctrl+S → F5 وشوف النتيجة!</li>
   </ol>
+
+  <div class="box box-warn">
+    <h5><i class="fas fa-exclamation-triangle"></i> ⚠️ ملاحظة مهمة</h5>
+    <p>الـ Recorder بيبدأ بـ <strong>Send Keys</strong> — لازم تعدّل لـ <strong>Populate Text Field</strong> عشان يكون أدق.</p>
+  </div>
+
+  <div class="ex-result">✅ <strong>النتيجة:</strong> نفس نتيجة المثال 1، لكن الـ Recorder وفّر عليك وقت كتابة الخطوات يدوياً!</div>
 </div>
 
-<h3 style="font-size:20px;margin:28px 0 14px;color:var(--dark)">قراءة Run History</h3>
-
-<table class="tbl">
-<thead><tr><th>العنصر</th><th>المعنى</th><th>مثال</th></tr></thead>
-<tbody>
-<tr><td><strong>Status</strong></td><td>حالة الـ Run</td><td>Succeeded / Failed / Cancelled</td></tr>
-<tr><td><strong>Duration</strong></td><td>كم وقت الـ Flow أخد</td><td>12 seconds</td></tr>
-<tr><td><strong>Trigger</strong></td><td>إيه الـ Trigger اللي اشتغل</td><td>When a new email arrives</td></tr>
-<tr><td><strong>Actions</strong></td><td>كل Action نجح ولا فشل</td><td>Add row: Succeeded</td></tr>
-</tbody>
-</table>
-
-<div class="box box-info">
-  <h5><i class="fas fa-info-circle"></i> نصيحة عملية</h5>
-  <p>Run History هو أفضل صديق لك في troubleshooting. كل خطأ فيه رسالة واضحة بتقولك إيه المشكلة.</p>
+<div class="box box-tip">
+  <h5><i class="fas fa-lightbulb"></i> متى تستخدم Recorder ومتى تكتب يدوياً؟</h5>
+  <p>
+    <strong>الـ Recorder:</strong> للخطوات السريعة اللي مش بتتكرر كتير.<br>
+    <strong>الكتابة اليدوية:</strong> لو الموقع بيتغير شكله أو بيحتاج تحكم أدق في الشرط والمنطق.
+  </p>
 </div>
 </section>
 
 <!-- ===== SECTION 08 ===== -->
 <section class="sec" id="s08">
-<div class="sec-head"><div class="sec-num">٠٨</div><div><h2>الأخطاء الشائعة + Troubleshooting</h2><div class="sec-sub">إزاي تصلح الـ Flow لو فشل — ١٠ دقايق</div></div></div>
+<div class="sec-head"><div class="sec-num">٠٨</div><div><h2>قاموس المصطلحات</h2><div class="sec-sub">مرجع سريع — 12 مصطلح</div></div></div>
 
-<p class="intro">
-  الـ Flows مش دايماً بتشتغل من أول مرة. <strong>الأخطاء جزء طبيعي من التعلم.</strong> المهم إنك تعرف تقرأ Run History وتصلح المشكلة.
-</p>
-
-<div class="box box-danger">
-  <h5><i class="fas fa-exclamation-circle"></i> أشهر 6 أخطاء للمبتدئين</h5>
-  <p>
-    1. <strong>Flow مش بيشتغل:</strong> الـ Flow Off → شغّله: On/Off → On<br>
-    2. <strong>Excel مش ظاهر:</strong> الملف مش Table → حوّله لـ Table في Excel Online<br>
-    3. <strong>الأعمدة فاضية:</strong> Dynamic content غلط → تأكد إنك اختارت الحقول الصح<br>
-    4. <strong>Run Failed:</strong> صلاحيات ناقصة → راجع Connections في Power Automate<br>
-    5. <strong>المرفقات مش بتتحفظ:</strong> Folder مش موجود → اعمل Folder في OneDrive الأول<br>
-    6. <strong>Infinite Loop:</strong> Flow بيرد على نفسه → أضف Condition: بس لو المرسل مش أنت
-  </p>
-</div>
-
-<table class="tbl">
-<thead><tr><th>الخطأ</th><th>السبب</th><th>الحل</th></tr></thead>
-<tbody>
-<tr><td><strong>Flow مش بيشتغل</strong></td><td>الـ Flow Off</td><td>شغّله: On/Off → On</td></tr>
-<tr><td><strong>Excel مش ظاهر</strong></td><td>الملف مش Table</td><td>حوّله لـ Table في Excel Online</td></tr>
-<tr><td><strong>الأعمدة فاضية</strong></td><td>Dynamic content غلط</td><td>تأكد إنك اختارت الحقول الصح</td></tr>
-<tr><td><strong>Run Failed</strong></td><td>صلاحيات ناقصة</td><td>راجع Connections في Power Automate</td></tr>
-<tr><td><strong>المرفقات مش بتتحفظ</strong></td><td>Folder مش موجود</td><td>اعمل Folder في OneDrive الأول</td></tr>
-<tr><td><strong>Infinite Loop</strong></td><td>Flow بيرد على نفسه</td><td>أضف Condition: بس لو المرسل مش أنت</td></tr>
-</tbody>
-</table>
-
-<div class="box box-loop">
-  <h5><i class="fas fa-infinity"></i> Infinite Loop Fix — الحل السريع</h5>
-  <p>
-    <strong>لو الـ Flow دخل في Infinite Loop:</strong><br>
-    1. افتح الـ Flow<br>
-    2. أضف Condition في البداية:<br>
-       - From ≠ [إيميلك]<br>
-       - أو: Subject لا يحتوي "Auto-Reply"<br>
-    3. احفظ الـ Flow<br>
-    4. امسح الـ Runs القديمة من Run history
-  </p>
-</div>
-
-<div class="drill">
-  <div class="drill-head"><h4><i class="fas fa-dumbbell"></i> تدريب ٣ — اختبر الأخطاء</h4><span class="time-badge"><i class="fas fa-clock"></i> ٥ دقايق</span></div>
-  <ol>
-    <li>اعمداً عطّل الـ Flow (Off) وجرّبه</li>
-    <li>شوف الـ Run history واقرأ رسالة الخطأ</li>
-    <li>شغّل الـ Flow تاني (On)</li>
-    <li>تأكد إنك فهمت إزاي تقرأ الأخطاء دي</li>
-  </ol>
+<div class="glossary">
+  <div class="g-item"><div class="g-term">Populate Text Field</div><div class="g-ar">ملء خانة نص</div><div class="g-def">كتابة نص في خانة إدخال على موقع — أدق من Send Keys.</div></div>
+  <div class="g-item"><div class="g-term">UI Element</div><div class="g-ar">عنصر واجهة</div><div class="g-def">أي عنصر على الشاشة تحدده بـ Ctrl+Click عشان PAD يتعامل معه.</div></div>
+  <div class="g-item"><div class="g-term">Browser Instance</div><div class="g-ar">مثيل المتصفح</div><div class="g-def">متغير بيخزّن نافذة Chrome المفتوحة — كل Actions الـ Browser لازم يعرف الـ Instance.</div></div>
+  <div class="g-item"><div class="g-term">For Each (Loop)</div><div class="g-ar">حلقة تكرار</div><div class="g-def">بتنفّذ Action على كل عنصر في قائمة — مهم جداً للبحث في Excel.</div></div>
+  <div class="g-item"><div class="g-term">Variable</div><div class="g-ar">متغير</div><div class="g-def">صندوق تخزين مؤقت — يُكتب بين %اسمه%.</div></div>
+  <div class="g-item"><div class="g-term">If / Else</div><div class="g-ar">الشرط</div><div class="g-def">لو الحالة صح اعمل كذا، لو لأ اعمل كذا تاني. لازم ينتهي بـ End If.</div></div>
+  <div class="g-item"><div class="g-term">Recorder</div><div class="g-ar">أداة التسجيل</div><div class="g-def">بتسجّل حركاتك على الشاشة وتحوّلها لـ Actions تلقائياً.</div></div>
+  <div class="g-item"><div class="g-term">Send Keys</div><div class="g-ar">إرسال ضغطات</div><div class="g-def">محاكاة ضغطات الكيبورد — أقل دقة من Populate Text Field.</div></div>
+  <div class="g-item"><div class="g-term">Read from Excel</div><div class="g-ar">قراءة من Excel</div><div class="g-def">قراءة بيانات من ملف Excel وحفظها في Variable.</div></div>
+  <div class="g-item"><div class="g-term">Write to Excel</div><div class="g-ar">كتابة في Excel</div><div class="g-def">كتابة قيمة في خلية محددة — بتحدد العمود (A,B,C) والصف (1,2,3).</div></div>
+  <div class="g-item"><div class="g-term">Download file</div><div class="g-ar">تحميل ملف</div><div class="g-def">تحميل ملف من موقع وحفظه في مسار محدد.</div></div>
+  <div class="g-item"><div class="g-term">Run / Debug</div><div class="g-ar">تشغيل / تصحيح</div><div class="g-def">Run = تشغيل كامل · Step = خطوة بخطوة للـ Debug.</div></div>
 </div>
 </section>
 
 <!-- ===== SECTION 09 ===== -->
 <section class="sec" id="s09">
-<div class="sec-head"><div class="sec-num">٠٩</div><div><h2>قاموس المصطلحات</h2><div class="sec-sub">مرجع سريع — ١٥ مصطلح</div></div></div>
-
-<div class="glossary">
-  <div class="g-item"><div class="g-term">Flow</div><div class="g-ar">الأتمتة / التدفق</div><div class="g-def">سلسلة من Trigger + Actions + Conditions بتشتغل معاً.</div></div>
-  <div class="g-item"><div class="g-term">Trigger</div><div class="g-ar">المحفّز / السبب</div><div class="g-def">الحدث اللي بيخلي الـ Flow يبدأ (إيميل جديد، وقت محدد، ضغطة زرار).</div></div>
-  <div class="g-item"><div class="g-term">Action</div><div class="g-ar">الفعل / الإجراء</div><div class="g-def">اللي بيحصل بعد الـ Trigger (إرسال إيميل، إضافة صف في Excel).</div></div>
-  <div class="g-item"><div class="g-term">Condition</div><div class="g-ar">الشرط</div><div class="g-def">فلتر بيتحكم في هل الـ Action يحصل ولا لأ.</div></div>
-  <div class="g-item"><div class="g-term">Connector</div><div class="g-ar">الوصلة</div><div class="g-def">الوصلة بين Power Automate والتطبيقات التانية (Outlook, Excel...).</div></div>
-  <div class="g-item"><div class="g-term">Expression</div><div class="g-ar">تعبير / معادلة</div><div class="g-def">كود صغير بيحسب قيم ديناميكية (utcNow, triggerOutputs).</div></div>
-  <div class="g-item"><div class="g-term">utcNow()</div><div class="g-ar">الوقت الحالي</div><div class="g-def">Expression بيرجع التاريخ والوقت الحالي بالتوقيت العالمي.</div></div>
-  <div class="g-item"><div class="g-term">Dynamic Content</div><div class="g-ar">المحتوى الديناميكي</div><div class="g-def">بيانات من Actions سابقة متاحة للاستخدام في Actions لاحقة.</div></div>
-  <div class="g-item"><div class="g-term">Run History</div><div class="g-ar">سجل التشغيل</div><div class="g-def">سجل بكل مرة الـ Flow اشتغل فيها (نجح/فشل).</div></div>
-  <div class="g-item"><div class="g-term">Table</div><div class="g-ar">جدول Excel</div><div class="g-def">Excel منسق كجدول له اسم — ضروري عشان الـ Flow يشتغل عليه.</div></div>
-  <div class="g-item"><div class="g-term">Range</div><div class="g-ar">نطاق خلايا</div><div class="g-def">خلايا عادية مش Table — الـ Flow مش بيفهمها كويس.</div></div>
-  <div class="g-item"><div class="g-term">Infinite Loop</div><div class="g-ar">حلقة لانهائية</div><div class="g-def">Flow بيرد على نفسه للأبد — خطر لازم تتجنبه.</div></div>
-  <div class="g-item"><div class="g-term">Checkpoint</div><div class="g-ar">نقطة تحقق</div><div class="g-def">نقطة في الـ Flow بتتأكد إن كل حاجة شغالة قبل ما تكمل.</div></div>
-  <div class="g-item"><div class="g-term">OneDrive</div><div class="g-ar">التخزين السحابي</div><div class="g-def">Microsoft Cloud Storage — لازم للملفات اللي الـ Flow بيشتغل عليها.</div></div>
-  <div class="g-item"><div class="g-term">SharePoint</div><div class="g-ar">مشاركة الملفات</div><div class="g-def">Microsoft Collaboration Platform — بديل OneDrive للفرق الكبيرة.</div></div>
-</div>
-</section>
-
-<!-- ===== SECTION 10 ===== -->
-<section class="sec" id="s10">
-<div class="sec-head"><div class="sec-num">١٠</div><div><h2>التدريب الختامي والواجب البيتي</h2><div class="sec-sub">تطبيق شامل — آخر ١٠ دقايق</div></div></div>
-
-<div class="drill">
-  <div class="drill-head"><h4><i class="fas fa-trophy"></i> تدريب ختامي — ابنِ Flow حقيقي من شغلك</h4><span class="time-badge"><i class="fas fa-clock"></i> ١٠ دقايق</span></div>
-  <ol>
-    <li>فكّر في مشكلة حقيقية في شغلك (مثل: شكاوى العملاء، تقارير الصيانة)</li>
-    <li>ارسم الـ Flow على ورقة: Trigger → Condition → Actions</li>
-    <li>ابني الـ Flow على Power Automate</li>
-    <li>اختبره بإيميل/بيانات تجريبية</li>
-    <li>تأكد إن مافيهوش Infinite Loop</li>
-    <li>احفظ Screenshots من Run History</li>
-  </ol>
-</div>
+<div class="sec-head"><div class="sec-num">٠٩</div><div><h2>الواجب + إغلاق</h2><div class="sec-sub">Checklist — 5 دقايق</div></div></div>
 
 <div class="hw">
-  <h4><i class="fas fa-clipboard-check"></i> الواجب البيتي — سلّميه في المحاضرة الجاية</h4>
+  <h4><i class="fas fa-clipboard-check"></i> الواجب قبل المحاضرة الخامسة</h4>
   <ul class="hw-list">
-    <li>ابنِ Flow حقيقي من شغلك (مش التدريب — Flow فعلي)</li>
-    <li>اختبره بـ 3 إيميلات/بيانات مختلفة</li>
-    <li>صور الـ Run history لكل اختبار (نجح/فشل)</li>
-    <li>تأكد إن مافيهوش Infinite Loop (أضف Condition لو لازم)</li>
-    <li>اكتبلي إيه الأخطاء اللي قابلتك وإزاي حلّيتها</li>
-    <li>جهّز نفسك للمحاضرة الجاية: دمج Claude مع Power Automate</li>
+    <li>ثبّت PAD وتأكد إن Browser Extension مفعّل في Chrome</li>
+    <li>أنشئ المجلد: <code>C:\AutoFiles</code></li>
+    <li>طبّق المثال 1 (Booking.com) خطوة بخطوة</li>
+    <li>طبّق المثال 1 تاني بالـ Recorder</li>
+    <li>جرّب المثال 2 (Login + Download) لو عندك موقع تجريبي</li>
+    <li>احفظ كل الـ Flows في مجلد واحد</li>
+    <li>فكّر في مهمة حقيقية في شغلك — هنحوّلها لـ Flow في المحاضرة 5</li>
   </ul>
-</div>
-
-<div class="quiz">
-  <h4><i class="fas fa-question-circle"></i> أسئلة المراجعة الذاتية — نظرية</h4>
-  <div class="quiz-q"><b>١.</b> ما الفرق بين Trigger وAction في الـ Flow؟</div>
-  <div class="quiz-q"><b>٢.</b> ليه Excel لازم يكون Table مش مجرد خلايا؟</div>
-  <div class="quiz-q"><b>٣.</b> ما هو Expression و give مثال واحد؟</div>
-  <div class="quiz-q"><b>٤.</b> ما هو Infinite Loop وإزاي تتجنبه؟</div>
-  <div class="quiz-q"><b>٥.</b> كم عدد الصفوف الأقصى في Excel Online للـ Flow؟</div>
-</div>
-
-<div class="quiz">
-  <h4><i class="fas fa-keyboard"></i> أسئلة المراجعة الذاتية — عملية</h4>
-  <div class="quiz-q"><b>١.</b> ابنِ Flow يأخذ إيميلات من [مرسل محدد] ويحفظها في Excel.</div>
-  <div class="quiz-q"><b>٢.</b> أضف Condition لـ Flow: بس لو الموضوع فيه كلمة [محددة].</div>
-  <div class="quiz-q"><b>.</b> ابنِ Flow يحفظ مرفقات الإيميل في OneDrive.</div>
-  <div class="quiz-q"><b>٤.</b> اختبر Flow بإيميل تجريبي واقرأ Run history.</div>
-  <div class="quiz-q"><b>٥.</b> اصلح Flow فشل بسبب إن Excel مش Table.</div>
 </div>
 
 <div class="box box-info">
   <h5><i class="fas fa-rocket"></i> استعداد للمحاضرة الجاية</h5>
-  <p>في المحاضرة الخامسة، <strong>هندمج Claude مع Power Automate</strong> — يعني الـ AI هيشتغل جوّا الـ Flow أوتوماتيك. إيميل يوصل → AI يفهمه ويلخصه → النتيجة تتحفظ في Excel. جهّز نفسك!</p>
+  <p>في المحاضرة الخامسة: <strong>هنستخدم PAD لتحميل ملفات من المواقع + دمج Claude API</strong>. هنخلي PAD ينزّل ملف من موقع ويبعتّه لـ Claude يحلله — كل ده أوتوماتيك. جهّز نفسك!</p>
 </div>
 </section>
 
@@ -702,12 +736,12 @@ body{font-family:'Cairo',sans-serif;background:var(--cream);color:var(--text);li
 <div class="footer-grid">
   <div>
     <h5>عن الأكاديمية</h5>
-    <p>Sunshine T Academy — منصة تدريب متخصص في الذكاء الاصطناعي وأتمتة العمليات لموظفي الشركات. كورسات عملية 100% بدون نظريات مجردة.</p>
+    <p>Sunshine T Academy — منصة تدريب متخصص في الذكاء الاصطناعي وأتمتة العمليات لموظفي الشركات.</p>
   </div>
   <div>
     <h5>تواصل معنا</h5>
-    <a href="tel:01080680930"> 01080680930</a>
-    <a href="#"> info@sunshinetacademy.com</a>
+    <a href="tel:01080680930">📞 01080680930</a>
+    <a href="#">📧 info@sunshinetacademy.com</a>
     <a href="#">💬 WhatsApp Support</a>
   </div>
   <div>
